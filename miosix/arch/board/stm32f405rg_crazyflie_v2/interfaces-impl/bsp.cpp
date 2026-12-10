@@ -76,6 +76,13 @@ void IRQbspInit()
     _led_red_r::mode(Mode::OUTPUT);
     _led_blue_l::mode(Mode::OUTPUT);
 
+    // Turn on blue led
+    ledGreenLeftOff();
+    ledGreenRightOff();
+    ledRedLeftOff();
+    ledRedRightOff();
+    ledBlueLeftOn();
+    
     // Initialize default serial
     IRQsetDefaultConsole(
         STM32SerialBase::get<defaultSerialTxPin,defaultSerialRxPin,

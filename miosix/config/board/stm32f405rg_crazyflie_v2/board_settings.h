@@ -71,9 +71,9 @@ const bool defaultSerialDma=false;
 using defaultSerialTxPin = Gpio<PA,2>;
 using defaultSerialRxPin = Gpio<PA,3>;
 
-// TODO: These are not actually on the header, how to disable them?
-using defaultSerialRtsPin = Gpio<PA,1>;
-using defaultSerialCtsPin = Gpio<PA,0>;
+// These will be ignored since "defaultSerialFlowctrl=false"
+using defaultSerialRtsPin = defaultSerialTxPin;
+using defaultSerialCtsPin = defaultSerialRxPin;
 
 //SD card driver
 static const unsigned char sdVoltage=30; //Board powered @ 3.0V
